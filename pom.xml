@@ -8,7 +8,7 @@
 		<relativePath />
 	</parent>
 	<artifactId>pn-templates-engine</artifactId>
-	<version>1.17.0-SNAPSHOT</version>
+	<version>1.19.0-SNAPSHOT</version>
 	<name>pn-templates-engine</name>
 	<description>Template engine Microservice</description>
 
@@ -34,7 +34,7 @@
 		<dependency>
 			<groupId>org.jsoup</groupId>
 			<artifactId>jsoup</artifactId>
-			<version>1.18.1</version>
+			<version>1.23.2</version>
 		</dependency>
 		<dependency>
 			<groupId>org.projectlombok</groupId>
@@ -197,7 +197,7 @@
 					<plugin>
 						<groupId>org.codehaus.mojo</groupId>
 						<artifactId>exec-maven-plugin</artifactId>
-						<version>3.2.0</version>
+						<version>3.5.0</version>
 						<executions>
 							<execution>
 								<id>run-templates-builder</id>
@@ -231,7 +231,7 @@
 					<plugin>
 						<groupId>org.codehaus.mojo</groupId>
 						<artifactId>exec-maven-plugin</artifactId>
-						<version>3.2.0</version>
+						<version>3.5.0</version>
 						<executions>
 							<execution>
 								<id>run-templates-builder</id>
