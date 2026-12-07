@@ -17,13 +17,13 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.List;
+import static it.pagopa.pn.templatesengine.utils.QrCodeUtils.getQrCodeQuickAccessUrlAarDetail;
 
 @SpringBootTest
 public class DocumentGeneratorTest {
     private static final String TEST_DIR_NAME = "target" + File.separator + "generated-test-documents";
     private static final Path TEST_DIR_PATH = Paths.get(TEST_DIR_NAME);
-    private static final String BASE64_QR = "data:image/png;base64, iVBORw0KGgoAAAANSUhEUgAAALQAAAC0AQAAAAAVtjufAAAEd0lEQVR4Xu2XPdLrJhSGUSO2IBrYGjTSFqCRoIEtQANbkxrRpoQG5Xgk35tkjL8uaULh8Twevzq8cH6Ero/rD/RPcq//+b3+Da4HE7GWdJQkeT4Ej9hXnqodSZTDlfeVr7jWK33lnnh1WRLaptctHK6an/gu13ldzpldRbmifuS1jQixXKum7IjkB56qX6eJaaI50yr/Jf7PXA/hb+u3P585KIXLMo9dYc4Fzx6fe7wQBxYgnDzTaFSNy1uny+mgR1ablBPHjXk6fueXiXRShcsllwkNbV7uffW4cefSWKhuV34U2ZPz1unxfFxt5cyB2qKxa1LdOj0eZyRhU5tf+Xaqww+Pzz1uTIiTlGgk7ioL6MzbV57h6NpWy6JVskMFndvnHg/maOvSRmHpZmpos7x1ejzFkeNcGzxb5HR51m4fetwOKU6sCCvcUZ1ps7j31ePG5dff4fSVsVv26tHpcS/A6JlZNE1KD+DFo9Pj6Rwlzn4rkrOXz+L4zsHntFN1nMziIlyb1l/+f+QuH0VdZYTaQSw+tMi3zz0eNIHfNIPriIacDo0e/zs8Mi+SZVFylZw5HHz/yi0xroLauECxScnDx3fOTJlW5k7wwYqysvjodLhHJOes0aAhT+GeI/L43+EBSpcdqZzoclmxS/rkdY8bP0S0FfwqGYVFSt7n0uHOmQv2Zcd5M6dooHTr9HgwtbpzAp8RgTzVS37i7PC4nCt7+Uz5YsWRy6PT45ZjTZqEQmZJYQHS6vG5x+GJcn3V+XE7xbm94+xxrwrJJ9uHVA3EGbcnzh4PKRs7TuAzVeCzesfZ42af2T5z7FIDn/26vP3vcBf5Sspix6XmJprSb/87HHwOeacsRL5FDIf52/+P/AQLmMZRsmC8gLLz6PT4Lpcayoxw3E7KjDmeOHs8YpP9vAq/eMQ520W5dXpco0mOKxpq8ghhaFb41unxBilElxQ0hXQVTTJ/6/S4J3Yzlugh7cSznf/u7595ZHqDEu/sElnkkKWPTo9Dnl47R6xCiaE4FPTE2ePnOvKRQwFmJysc+vnjQ4/vA4w2Xs44Yigah8lv/zs8Lvtml33wuHHwOb/Psce1qA1t2dS0QwMqg3OP/x3expFP8zqYBnWGUymfvtbj4DMJ8GBER+Ipn7F+fOvwSMUV1Qkd+ZWwMNxN37nn7NrFlSFL55XUfXnqdo+f7NgpX1WoJ4WeY6fl+sp3dRKnyYlhxGyTCFClvnKopFcUeoM7yAeXcnp863GtCkVLPa6s8T7KIcfbtx6P0JLXmUMRBp8RnSd1x9njUIvIAZtixwnDMjSV/Y6zxxvlmxZRBfD5Cteve9LjKSTo3Wi4jEZU+UHj+7k9/qp868yCqznBkAMTxr2vHtfDSWBahEZoSST7RJ6+2eMJJm8YZKEhQKAvn59z73F4j3hNmMPhIFDwGa7hDxx8FrlwaPxY0xmH9AOHSzIhcZgTpmtEYMr4yhNcVS0xvE2MKpl8LvU718Nr1LfiOmDgxDAVPnN1j39a//N7/Wf8TwIyrfH4OjBLAAAAAElFTkSuQmCC";
+    public static final String CITTADINI_NOTIFICHEDIGITALI_IT_AAR_TEST = "https://cittadini.notifichedigitali.it/?aar=V1JXSi1QTUpZLUhMUlUtMjAyNTAxLU4tMV9QRi01MDI0Y2Q1Yi00NTE2LTQ5OWMtOTdiNi0wMDY5YmM4ODI1ODlfZGE4NjVmOTItNDljZS00NzYxLTkwM2EtYTg3MDEyZWM1N2Nm";
     @Autowired
     TemplateService templateService;
 
@@ -40,12 +40,22 @@ public class DocumentGeneratorTest {
     void generate_notificationReceivedLegalFact() {
         var template = TemplatesEnum.NOTIFICATION_RECEIVED_LEGAL_FACT;
         LanguageEnum[] langs = { LanguageEnum.IT, LanguageEnum.DE, LanguageEnum.SL, LanguageEnum.FR };
-        var model = new NotificationReceiverLegalFact()
-                .notification(buildNotification())
+        var recipient = new NotificationReceivedRecipient()
+                .denomination("Galileo Bruno")
+                .digitalDomicile(new NotificationReceivedDigitalDomicile().address("test@dominioPec.it"))
+                .taxId("CDCFSC11R99X001Z")
+                .physicalAddressAndDenomination("TEST_PhysicalAddressAndDenomination");
+        var notification = new NotificationReceivedNotification()
+                .iun("TEST")
+                .recipients(Collections.singletonList(recipient))
+                .sender(new NotificationReceivedSender()
+                        .paDenomination("TEST_paDenomination")
+                        .paTaxId("TEST_paTaxId"));
+        var model = new NotificationReceivedLegalFact()
+                .notification(notification)
                 .digests(new ArrayList<>())
                 .sendDate("TEST_sendDate")
-                .subject("TEST_subject")
-                .physicalAddressAndDenomination("TEST_physicalAddressAndDenomination");
+                .subject("TEST_subject");
         generateAndSaveDocument(template, langs, model, FileType.PDF);
     }
 
@@ -53,11 +63,19 @@ public class DocumentGeneratorTest {
     void generate_pecDeliveryWorkflowLegalFact() {
         var template = TemplatesEnum.PEC_DELIVERY_WORKFLOW_LEGAL_FACT;
         LanguageEnum[] langs = { LanguageEnum.IT, LanguageEnum.DE, LanguageEnum.SL, LanguageEnum.FR };
+        var delivery = new PecDeliveryWorkflowDelivery()
+                .denomination("TEST_denomination")
+                .taxId("TEST_taxId")
+                .address("TEST_address")
+                .type("TEST_type")
+                .addressSource("PLATFORM")
+                .responseDate("TEST_responseDate")
+                .ok(true);
         var model = new PecDeliveryWorkflowLegalFact()
                 .iun("TEST_iun")
                 .endWorkflowDate("TEST_endWorkflowDate")
                 .endWorkflowStatus("TEST_endWorkflowStatus")
-                .deliveries(buildDeliveries());
+                .deliveries(Collections.singletonList(delivery));
         generateAndSaveDocument(template, langs, model, FileType.PDF);
     }
 
@@ -65,11 +83,17 @@ public class DocumentGeneratorTest {
     void generate_notificationViewedLegalFact() {
         var template = TemplatesEnum.NOTIFICATION_VIEWED_LEGAL_FACT;
         LanguageEnum[] langs = { LanguageEnum.IT, LanguageEnum.DE, LanguageEnum.SL, LanguageEnum.FR };
+        var recipient = new NotificationViewedRecipient()
+                .denomination("Galileo Bruno")
+                .taxId("CDCFSC11R99X001Z");
+        var delegate = new NotificationViewedDelegate()
+                .denomination("Mario Rossi")
+                .taxId("MRRSSC11R99X001Z");
         var model = new NotificationViewedLegalFact()
                 .iun("TEST_iun")
                 .when("TEST_when")
-                .recipient(buildRecipient())
-                .delegate(buildDelegate());
+                .recipient(recipient)
+                .delegate(delegate);
         generateAndSaveDocument(template, langs, model, FileType.PDF);
     }
 
@@ -81,7 +105,8 @@ public class DocumentGeneratorTest {
                 .startDate("TEST_startDate")
                 .timeReferenceStartDate("TEST_timeReferenceStartDate")
                 .endDate("TEST_endDate")
-                .timeReferenceEndDate("TEST_timeReferenceEndDate");
+                .timeReferenceEndDate("TEST_timeReferenceEndDate")
+                .htmlDescription("<p>Sample <b>TEST_description</b></p>");
         generateAndSaveDocument(template, langs, model, FileType.PDF);
     }
 
@@ -89,45 +114,60 @@ public class DocumentGeneratorTest {
     void generate_notificationCancelledLegalFact() {
         var template = TemplatesEnum.NOTIFICATION_CANCELLED_LEGAL_FACT;
         LanguageEnum[] langs = { LanguageEnum.IT, LanguageEnum.DE, LanguageEnum.SL, LanguageEnum.FR };
+        var recipient = new NotificationCancelledRecipient()
+                .denomination("Galileo Bruno")
+                .taxId("CDCFSC11R99X001Z");
+        var sender = new NotificationCancelledSender()
+                .paDenomination("TEST_PaDenomination");
+        var notification = new NotificationCancelledNotification()
+                .iun("TEST")
+                .recipients(Collections.singletonList(recipient))
+                .sender(sender);
         var model = new NotificationCancelledLegalFact()
                 .notificationCancelledDate("TEST_startDate")
-                .notification(buildNotification())
-                .recipient(buildRecipient());
+                .notification(notification);
         generateAndSaveDocument(template, langs, model, FileType.PDF);
     }
 
     @Test
-    void generate_notificationAAR() {
+    void generate_notificationAar() {
         var template = TemplatesEnum.NOTIFICATION_AAR;
         LanguageEnum[] langs = { LanguageEnum.IT, LanguageEnum.DE, LanguageEnum.SL, LanguageEnum.FR };
-        var model = new NotificationAAR()
-                .notification(buildNotification())
-                .qrCodeQuickAccessLink(BASE64_QR)
-                .recipient(buildRecipient())
-                .piattaformaNotificheURL("TEST_piattaformaNotificheURL")
-                .piattaformaNotificheURLLabel("TEST_piattaformaNotificheURLLabel")
-                .perfezionamentoURL("TEST_perfezionamentoURL")
-                .perfezionamentoURLLabel("TEST_perfezionamentoURLLabel")
-                .sendURL("TEST_sendURL")
-                .sendURLLAbel("TEST_sendURLLAbel");
+        var sender = new AarSender()
+                .paDenomination("TEST_PaDenomination");
+        var notification = new AarNotification()
+                .iun("TEST_iun")
+                .sender(sender)
+                .subject("notification Titolo di 134 caratteri massimi spazi compresi. Aid olotielit, sed eiusmod tempora incidunt ue et et dolore magna aliqua aliqua aliqua");
+        var recepient = new AarRecipient()
+                .recipientType("PF")
+                .taxId("CDCFSC11R99X001Z");
+        var model = new NotificationAar()
+                .notification(notification)
+                .qrCodeQuickAccessLink(getQrCodeQuickAccessUrlAarDetail(CITTADINI_NOTIFICHEDIGITALI_IT_AAR_TEST))
+                .recipient(recepient);
         generateAndSaveDocument(template, langs, model, FileType.PDF);
     }
 
     @Test
-    void generate_notificationAAR_RADDalt() {
+    void generate_notificationAarRaddAlt() {
         var template = TemplatesEnum.NOTIFICATION_AAR_RADDALT;
         LanguageEnum[] langs = { LanguageEnum.IT, LanguageEnum.DE, LanguageEnum.SL, LanguageEnum.FR };
-        var model = new NotificationAARRADDalt()
-                .notification(buildNotification())
-                .qrCodeQuickAccessLink(BASE64_QR)
-                .recipient(buildRecipient())
-                .piattaformaNotificheURL("TEST_piattaformaNotificheURL")
-                .piattaformaNotificheURLLabel("TEST_piattaformaNotificheURLLabel")
-                .perfezionamentoURL("TEST_perfezionamentoURL")
-                .perfezionamentoURLLabel("TEST_perfezionamentoURLLabel")
-                .sendURL("TEST_sendURL")
-                .sendURLLAbel("TEST_sendURLLAbel")
-                .raddPhoneNumber("TEST_");
+        var sender = new AarRaddAltSender()
+                .paDenomination("TEST_PaDenomination");
+        var notification = new AarRaddAltNotification()
+                .iun("TEST_iun")
+                .sender(sender)
+                .subject("notification Titolo di 134 caratteri massimi spazi compresi. Aid olotielit, sed eiusmod tempora incidunt ue et et dolore magna aliqua aliqua aliqua");
+        var recepient = new AarRaddAltRecipient()
+                .denomination("Galileo Bruno")
+                .recipientType("PF")
+                .taxId("CDCFSC11R99X001Z");
+        var model = new NotificationAarRaddAlt()
+                .notification(notification)
+                .qrCodeQuickAccessLink(getQrCodeQuickAccessUrlAarDetail(CITTADINI_NOTIFICHEDIGITALI_IT_AAR_TEST))
+                .recipient(recepient)
+                .senderLogoBase64(null);
         generateAndSaveDocument(template, langs, model, FileType.PDF);
     }
 
@@ -135,40 +175,103 @@ public class DocumentGeneratorTest {
     void generate_analogDeliveryWorkflowFailureLegalFact() {
         var template = TemplatesEnum.ANALOG_DELIVERY_WORKFLOW_FAILURE_LEGAL_FACT;
         LanguageEnum[] langs = { LanguageEnum.IT, LanguageEnum.DE, LanguageEnum.SL, LanguageEnum.FR };
+        var recepient = new AnalogDeliveryWorkflowFailureRecipient()
+                .denomination("Galileo Bruno")
+                .taxId("CDCFSC11R99X001Z");
         var model = new AnalogDeliveryWorkflowFailureLegalFact()
                 .iun("TEST_iun")
                 .endWorkflowDate("TEST_endWorkflowDate")
                 .endWorkflowTime("TEST_endWorkflowTime")
-                .recipient(buildRecipient());
+                .recipient(recepient);
+        generateAndSaveDocument(template, langs, model, FileType.PDF);
+    }
+
+
+    @Test
+    void generate_analogDeliveryWorkflowTimeoutLegalFact() {
+        var template = TemplatesEnum.ANALOG_DELIVERY_WORKFLOW_TIMEOUT_LEGAL_FACT;
+        LanguageEnum[] langs = { LanguageEnum.IT, LanguageEnum.DE };
+        var recepient = new AnalogDeliveryWorkflowTimeoutRecipient()
+                .denomination("Galileo Bruno")
+                .taxId("CDCFSC11R99X001Z")
+                .physicalAddress("TEST_PhysicalAddressAndDenomination");
+        var model = new AnalogDeliveryWorkflowTimeoutLegalFact()
+                .iun("TEST_iun")
+                .endWorkflowDate("TEST_endWorkflowDate")
+                .endWorkflowTime("TEST_endWorkflowTime")
+                .attempt("0")
+                .recipient(recepient);
+        generateAndSaveDocument(template, langs, model, FileType.PDF);
+    }
+
+    @Test
+    void generate_analogFeedbackAvailabilityStatement() {
+        var template = TemplatesEnum.ANALOG_FEEDBACK_AVAILABILITY_STATEMENT;
+        LanguageEnum[] langs = { LanguageEnum.IT };
+        var model = new AnalogFeedbackAvailabilityStatement()
+                .iun("TEST_iun")
+                .declarationDate("TEST_declarationDate")
+                .senderDenomination("TEST_senderDenomination")
+                .registeredLetterCode("TEST_registeredLetterCode")
+                .senderTaxId("TEST_senderTaxId");
         generateAndSaveDocument(template, langs, model, FileType.PDF);
     }
 
     /** HTML **/
     @Test
-    void generate_notificationAARForEMAIL() {
-        var template = TemplatesEnum.NOTIFICATION_AAR_FOR_EMAIL;
+    void generate_notificationAarForEmailAnalog() {
+        var template = TemplatesEnum.NOTIFICATION_AAR_FOR_EMAIL_ANALOG;
         LanguageEnum[] langs = { LanguageEnum.IT, LanguageEnum.DE, LanguageEnum.SL, LanguageEnum.FR };
-        var model = new NotificationAARForEMAIL()
-                .perfezionamentoURL("TEST_perfezionamentoURL")
+        var sender = new AarForEmailSenderAnalog()
+                .paDenomination("TEST_PaDenomination");
+        var recipient = new AarForEmailRecipientAnalog()
+                .recipientType("PG");
+        var notification = new AarForEmailNotificationAnalog()
+                .iun("TEST_iun")
+                .sender(sender);
+        var model = new NotificationAarForEmailAnalog()
                 .quickAccessLink("TEST_quickAccessLink")
-                .pnFaqSendURL("TEST_pnFaqSendURL")
-                .piattaformaNotificheURL("TEST_piattaformaNotificheURL")
-                .notification(buildNotification());
+                .notification(notification)
+                .recipient(recipient);
+        generateAndSaveDocument(template, langs, model, FileType.HTML);
+    }
+
+    /** HTML **/
+    @Test
+    void generate_notificationAarForEmailDigital() {
+        var template = TemplatesEnum.NOTIFICATION_AAR_FOR_EMAIL_DIGITAL;
+        LanguageEnum[] langs = { LanguageEnum.IT, LanguageEnum.DE, LanguageEnum.SL, LanguageEnum.FR };
+        var sender = new AarForEmailSenderDigital()
+                .paDenomination("TEST_PaDenomination");
+        var recipient = new AarForEmailRecipientDigital()
+                .recipientType("PG");
+        var notification = new AarForEmailNotificationDigital()
+                .iun("TEST_iun")
+                .sender(sender);
+        var model = new NotificationAarForEmailDigital()
+                .quickAccessLink("TEST_quickAccessLink")
+                .notification(notification)
+                .recipient(recipient);
         generateAndSaveDocument(template, langs, model, FileType.HTML);
     }
 
     @Test
-    void generate_notificationAARForPEC() {
+    void generate_notificationAarForPec() {
         var template = TemplatesEnum.NOTIFICATION_AAR_FOR_PEC;
         LanguageEnum[] langs = { LanguageEnum.IT, LanguageEnum.DE, LanguageEnum.SL, LanguageEnum.FR };
-        var model = new NotificationAARForPEC()
-                .notification(buildNotification())
-                .perfezionamentoURL("TEST_perfezionamentoURL")
+        var sender = new AarForPecSender()
+                .paDenomination("TEST_PaDenomination");
+        var notification = new AarForPecNotification()
+                .iun("TEST_iun")
+                .subject("TEST_subject")
+                .sender(sender);
+        var recepient = new AarForPecRecipient()
+                .taxId("CDCFSC11R99X001Z");
+        var model = new NotificationAarForPec()
+                .notification(notification)
                 .quickAccessLink("TEST_quickAccessLink")
-                .pnFaqSendURL("TEST_pnFaqSendURL")
-                .piattaformaNotificheURL("TEST_piattaformaNotificheURL")
                 .recipientType("PF")
-                .recipient(buildRecipient());
+                .recipient(recepient);
         generateAndSaveDocument(template, langs, model, FileType.HTML);
     }
 
@@ -177,7 +280,8 @@ public class DocumentGeneratorTest {
         var template = TemplatesEnum.MAIL_VERIFICATION_CODE_BODY;
         LanguageEnum[] langs = { LanguageEnum.IT };
         var model = new MailVerificationCodeBody()
-                .verificationCode("TEST_verificationCode");
+                .verificationCode("TEST_verificationCode")
+                .recipientType("PG");
         generateAndSaveDocument(template, langs, model, FileType.HTML);
     }
 
@@ -186,7 +290,8 @@ public class DocumentGeneratorTest {
         var template = TemplatesEnum.PEC_VERIFICATION_CODE_BODY;
         LanguageEnum[] langs = { LanguageEnum.IT };
         var model = new PecVerificationCodeBody()
-                .verificationCode("TEST_verificationCode");
+                .verificationCode("TEST_verificationCode")
+                .recipientType("PG");
         generateAndSaveDocument(template, langs, model, FileType.HTML);
     }
 
@@ -194,8 +299,8 @@ public class DocumentGeneratorTest {
     void generate_pecValidationContactsSuccessBody() {
         var template = TemplatesEnum.PEC_VALIDATION_CONTACTS_SUCCESS_BODY;
         LanguageEnum[] langs = { LanguageEnum.IT };
-        var model = new PecValidationContactsSuccessBody()
-                .verificationCode("TEST_verificationCode");
+        var model = new PecValidationContactsBody()
+                .recipientType("PG");
         generateAndSaveDocument(template, langs, model, FileType.HTML);
     }
 
@@ -203,25 +308,79 @@ public class DocumentGeneratorTest {
     void generate_pecValidationContactsRejectBody() {
         var template = TemplatesEnum.PEC_VALIDATION_CONTACTS_REJECT_BODY;
         LanguageEnum[] langs = { LanguageEnum.IT };
-        generateAndSaveDocument(template, langs, null, FileType.HTML_NO_INPUT);
+        var model = new PecValidationContactsBody()
+                .recipientType("PG");
+        generateAndSaveDocument(template, langs, model, FileType.HTML);
+    }
+
+    @Test
+    void generate_informalEmailCommunicationBody() {
+        var template = TemplatesEnum.INFORMAL_EMAIL_COMMUNICATION_BODY;
+        LanguageEnum[] langs = { LanguageEnum.IT };
+        generateAndSaveDocument(template, langs, getInformalCommunication(), FileType.HTML);
+    }
+
+    @Test
+    void generate_informalPecCommunicationBody() {
+        var template = TemplatesEnum.INFORMAL_PEC_COMMUNICATION_BODY;
+        LanguageEnum[] langs = { LanguageEnum.IT };
+        generateAndSaveDocument(template, langs, getInformalCommunication(), FileType.HTML);
+    }
+
+    @Test
+    void generate_courtesyEmailCommunicationBody() {
+        var template = TemplatesEnum.INFORMAL_COURTESY_EMAIL_COMMUNICATION_BODY;
+        LanguageEnum[] langs = { LanguageEnum.IT };
+        generateAndSaveDocument(template, langs, getInformalCommunication(), FileType.HTML);
     }
 
     /** TXT **/
     @Test
-    void generate_notificationAARForSMS() {
-        var template = TemplatesEnum.NOTIFICATION_AAR_FOR_SMS;
+    void generate_notificationAarForSmsAnalog() {
+        var template = TemplatesEnum.NOTIFICATION_AAR_FOR_SMS_ANALOG;
         LanguageEnum[] langs = { LanguageEnum.IT };
-        var model = new NotificationAARForSMS()
-                .notification(buildNotification());
+        var sender = new AarForSmsSenderAnalog()
+                .paDenomination("TEST_PaDenomination");
+        var recipient = new AarForSmsRecipientAnalog()
+                .recipientType("PG");
+        var notification = new AarForSmsNotificationAnalog()
+                .iun("TEST_iun")
+                .sender(sender);
+        var model = new NotificationAarForSmsAnalog()
+                .notification(notification)
+                .recipient(recipient);
+        generateAndSaveDocument(template, langs, model, FileType.TXT);
+    }
+
+    /** TXT **/
+    @Test
+    void generate_notificationAarForSmsDigital() {
+        var template = TemplatesEnum.NOTIFICATION_AAR_FOR_SMS_DIGITAL;
+        LanguageEnum[] langs = { LanguageEnum.IT };
+        var sender = new AarForSmsSenderDigital()
+                .paDenomination("TEST_PaDenomination");
+        var recipient = new AarForSmsRecipientDigital()
+                .recipientType("PG");
+        var notification = new AarForSmsNotificationDigital()
+                .iun("TEST_iun")
+                .sender(sender);
+        var model = new NotificationAarForSmsDigital()
+                .notification(notification)
+                .recipient(recipient);
         generateAndSaveDocument(template, langs, model, FileType.TXT);
     }
 
     @Test
-    void generate_notificationAARForSubject() {
+    void generate_notificationAarForSubject() {
         var template = TemplatesEnum.NOTIFICATION_AAR_FOR_SUBJECT;
         LanguageEnum[] langs = { LanguageEnum.IT };
-        var model = new NotificationAARForSubject()
-                .notification(buildNotification());
+        var sender = new AarForSubjectSender()
+                .paDenomination("TEST_PaDenomination");
+        var notification = new AarForSubjectNotification()
+                .sender(sender)
+                .iun("TEST_iun");
+        var model = new NotificationAarForSubject()
+                .notification(notification);
         generateAndSaveDocument(template, langs, model, FileType.TXT);
     }
 
@@ -260,6 +419,71 @@ public class DocumentGeneratorTest {
         generateAndSaveDocument(template, langs, null, FileType.TXT_NO_INPUT);
     }
 
+    @Test
+    void generate_informalEmailCommunicationSubject() {
+        var template = TemplatesEnum.INFORMAL_EMAIL_COMMUNICATION_SUBJECT;
+        LanguageEnum[] langs = { LanguageEnum.IT };
+        generateAndSaveDocument(template, langs, getInformalCommunicationSubject(), FileType.TXT);
+    }
+
+    @Test
+    void generate_informalPecCommunicationSubject() {
+        var template = TemplatesEnum.INFORMAL_PEC_COMMUNICATION_SUBJECT;
+        LanguageEnum[] langs = { LanguageEnum.IT };
+        generateAndSaveDocument(template, langs, getInformalCommunicationSubject(), FileType.TXT);
+    }
+
+    @Test
+    void generate_courtesySmsCommunication() {
+        var template = TemplatesEnum.INFORMAL_COURTESY_SMS_COMMUNICATION;
+        LanguageEnum[] langs = { LanguageEnum.IT };
+        generateAndSaveDocument(template, langs, getInformalSmsCommunication(), FileType.TXT);
+    }
+
+    @Test
+    void generate_courtesyEmailCommunicationSubject() {
+        var template = TemplatesEnum.INFORMAL_COURTESY_EMAIL_COMMUNICATION_SUBJECT;
+        LanguageEnum[] langs = { LanguageEnum.IT };
+        generateAndSaveDocument(template, langs, getInformalCommunicationSubject(), FileType.TXT);
+    }
+
+    private InformalCommunication getInformalCommunication() {
+        var body = new InformalCommunicationBody()
+                .primaryContent("Corpo della comunicazione **in markdown** `in monospace`")
+                .secondaryContent("Contenuto secondario");
+        var sender = new InformalCommunicationSender()
+                .denomination("Ente Mittente")
+                .id("")
+                .service("Servizio test");
+        var recipient = new SharedInformalCommunicationRecipient()
+                .denomination("Nome Cognome")
+                .taxId("AAAAAA00A00A000A")
+                .recipientType(RecipientTypeEnum.PF);
+
+        return new InformalCommunication()
+                .iun("AAAA-AAAA-AAAA-000000-A-0")
+                .subject("Oggetto comunicazione")
+                .body(body)
+                .sender(sender)
+                .recipient(recipient)
+                .hasAttachment(false)
+                .hasPayment(true)
+                .checkoutUrl("https://checkout.example.test");
+    }
+
+    private InformalEmailCommunicationSubject getInformalCommunicationSubject() {
+        return new InformalEmailCommunicationSubject()
+                .senderDenomination("Ente Mittente")
+                .recipientDenomination("Nome Cognome")
+                .subject("Oggetto comunicazione");
+    }
+
+    private InformalSmsCommunication getInformalSmsCommunication() {
+        return new InformalSmsCommunication()
+                .senderPaDenomination("Ente Mittente")
+                .recipientType(RecipientTypeEnum.PF);
+    }
+
     private void generateAndSaveDocument(TemplatesEnum template, LanguageEnum[] langs, Object model, FileType ext){
         for(var lang : langs) {
             Path filePath = Paths.get(TEST_DIR_NAME + File.separator + "test_" + template.getTemplate() +
@@ -285,51 +509,6 @@ public class DocumentGeneratorTest {
             });
             System.out.print(template.getTemplate() + " successfully created at: " + filePath);
         }
-    }
-
-    private Notification buildNotification() {
-        return new Notification()
-                .iun("TEST_iun")
-                .recipients(buildRecipients())
-                .sender(buildSender())
-                .subject("notification Titolo di 134 caratteri massimi spazi compresi. Aid olotielit, sed eiusmod tempora incidunt ue et et dolore magna aliqua aliqua aliqua");
-
-    }
-    private NotificationSender buildSender() {
-        return new NotificationSender()
-                .paDenomination("TEST_paDenomination")
-                .paId("TEST_paId")
-                .paTaxId("TEST_taxId");
-    }
-
-    private Recipient buildRecipient() {
-        return new Recipient()
-                .recipientType("PF")
-                .denomination("Galileo Bruno")
-                .digitalDomicile(new DigitalDomicile().address("test@dominioPec.it"))
-                .taxId("CDCFSC11R99X001Z")
-                .physicalAddress("TEST_physicalAddress");
-    }
-    private List<Recipient> buildRecipients() {
-        return Collections.singletonList(buildRecipient());
-    }
-
-    private List<Delivery> buildDeliveries() {
-        var delivery = new Delivery()
-                .denomination("TEST_denomination")
-                .taxId("TEST_taxId")
-                .address("TEST_address")
-                .type("TEST_type")
-                .addressSource("PLATFORM")
-                .responseDate("TEST_responseDate")
-                .ok(true);
-        return Collections.singletonList(delivery);
-    }
-
-    private Delegate buildDelegate() {
-        return new Delegate()
-                .denomination("TEST_denomination")
-                .taxId("TEST_taxId");
     }
 
     @Getter
