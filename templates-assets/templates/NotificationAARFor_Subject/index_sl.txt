@@ -1,0 +1,1 @@
+SEND - Novo pravno veljavno obvestilo od • Nuova notifica a valore legale da ${notification.sender.paDenomination} - ${notification.iun}

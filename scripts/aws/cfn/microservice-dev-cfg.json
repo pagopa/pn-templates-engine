@@ -1,6 +1,10 @@
 {
   "Parameters": {
-    "PnCronAnalyzer": "* */1 * * * *",
-    "WireTapLogActivation": "false"
+    "PnCronAnalyzer": "-",
+    "WireTapLogActivation": "false",
+    "CpuValue": "2048",
+    "MemoryAmount": "4GB",
+    "JavaToolOptions": "-XX:MaxMetaspaceSize=512M -XX:MaxDirectMemorySize=1G",
+    "CpuArchitecture": "ARM"
   }
 }

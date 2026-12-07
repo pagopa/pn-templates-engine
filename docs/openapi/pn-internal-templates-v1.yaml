@@ -59,15 +59,15 @@ paths:
         content:
           application/json:
             schema:
-              $ref: 'schemas-params.yaml#/components/schemas/NotificationReceiverLegalFact'
+              $ref: 'schemas-params.yaml#/components/schemas/NotificationReceivedLegalFact'
 
       responses:
         '200':
-          $ref: 'shcemas-responses.yaml#/components/responses/SuccessResponsePDF'
+          $ref: 'schemas-responses.yaml#/components/responses/SuccessResponsePDF'
         '400':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseBadRequest'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseBadRequest'
         '500':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseInternalServerError'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseInternalServerError'
 
   /templates-engine-private/v1/templates/pec-delivery-workflow-legal-fact:
     put:
@@ -93,11 +93,11 @@ paths:
 
       responses:
         '200':
-          $ref: 'shcemas-responses.yaml#/components/responses/SuccessResponsePDF'
+          $ref: 'schemas-responses.yaml#/components/responses/SuccessResponsePDF'
         '400':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseBadRequest'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseBadRequest'
         '500':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseInternalServerError'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseInternalServerError'
 
   /templates-engine-private/v1/templates/notification-viewed-legal-fact:
     put:
@@ -123,11 +123,11 @@ paths:
 
       responses:
         '200':
-          $ref: 'shcemas-responses.yaml#/components/responses/SuccessResponsePDF'
+          $ref: 'schemas-responses.yaml#/components/responses/SuccessResponsePDF'
         '400':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseBadRequest'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseBadRequest'
         '500':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseInternalServerError'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseInternalServerError'
 
   /templates-engine-private/v1/templates/malfunction-legal-fact:
     put:
@@ -152,11 +152,11 @@ paths:
               $ref: 'schemas-params.yaml#/components/schemas/MalfunctionLegalFact'
       responses:
         '200':
-          $ref: 'shcemas-responses.yaml#/components/responses/SuccessResponsePDF'
+          $ref: 'schemas-responses.yaml#/components/responses/SuccessResponsePDF'
         '400':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseBadRequest'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseBadRequest'
         '500':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseInternalServerError'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseInternalServerError'
 
   /templates-engine-private/v1/templates/notification-cancelled-legal-fact:
     put:
@@ -182,11 +182,11 @@ paths:
 
       responses:
         '200':
-          $ref: 'shcemas-responses.yaml#/components/responses/SuccessResponsePDF'
+          $ref: 'schemas-responses.yaml#/components/responses/SuccessResponsePDF'
         '400':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseBadRequest'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseBadRequest'
         '500':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseInternalServerError'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseInternalServerError'
 
   /templates-engine-private/v1/templates/analog-delivery-workflow-failure-legal-fact:
     put:
@@ -212,17 +212,17 @@ paths:
 
       responses:
         '200':
-          $ref: 'shcemas-responses.yaml#/components/responses/SuccessResponsePDF'
+          $ref: 'schemas-responses.yaml#/components/responses/SuccessResponsePDF'
         '400':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseBadRequest'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseBadRequest'
         '500':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseInternalServerError'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseInternalServerError'
 
-  /templates-engine-private/v1/templates/notification-aar-radd-alt:
+  /templates-engine-private/v1/templates/analog-delivery-workflow-timeout-legal-fact:
     put:
-      summary: NotificationAAR_RADDalt
-      description: Genera un documento PDF basato sul template NotificationAAR_RADDalt.
-      operationId: notificationAAR_RADDalt
+      summary: AnalogDeliveryWorkflowTimeoutLegalFact
+      description: Genera un documento PDF basato sul template AnalogDeliveryWorkflowTimeoutLegalFact.
+      operationId: analogDeliveryWorkflowTimeoutLegalFact
       tags:
         - Template
       parameters:
@@ -238,21 +238,51 @@ paths:
         content:
           application/json:
             schema:
-              $ref: 'schemas-params.yaml#/components/schemas/NotificationAAR_RADDalt'
+              $ref: 'schemas-params.yaml#/components/schemas/AnalogDeliveryWorkflowTimeoutLegalFact'
 
       responses:
         '200':
-          $ref: 'shcemas-responses.yaml#/components/responses/SuccessResponsePDF'
+          $ref: 'schemas-responses.yaml#/components/responses/SuccessResponsePDF'
         '400':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseBadRequest'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseBadRequest'
         '500':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseInternalServerError'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseInternalServerError'
+
+  /templates-engine-private/v1/templates/notification-aar-radd-alt:
+     put:
+      summary: NotificationAarRaddAlt
+      description: Genera un documento PDF basato sul template NotificationAarRaddAlt.
+      operationId: notificationAarRaddAlt
+      tags:
+        - Template
+      parameters:
+        - in: header
+          name: x-language
+          description: Lingua del documento
+          required: true
+          schema:
+            $ref: 'schemas-params.yaml#/components/schemas/LanguageEnum'
+      requestBody:
+        description: Parametri necessari per generare il documento
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas-params.yaml#/components/schemas/NotificationAarRaddAlt'
+
+      responses:
+        '200':
+          $ref: 'schemas-responses.yaml#/components/responses/SuccessResponsePDF'
+        '400':
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseBadRequest'
+        '500':
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseInternalServerError'
 
   /templates-engine-private/v1/templates/notification-aar:
     put:
-      summary: NotificationAAR
-      description: Genera un documento PDF basato sul template NotificationAAR.
-      operationId: notificationAAR
+      summary: NotificationAar
+      description: Genera un documento PDF basato sul template NotificationAar.
+      operationId: notificationAar
       tags:
         - Template
       parameters:
@@ -268,15 +298,45 @@ paths:
         content:
           application/json:
             schema:
-              $ref: 'schemas-params.yaml#/components/schemas/NotificationAAR'
+              $ref: 'schemas-params.yaml#/components/schemas/NotificationAar'
 
       responses:
         '200':
-          $ref: 'shcemas-responses.yaml#/components/responses/SuccessResponsePDF'
+          $ref: 'schemas-responses.yaml#/components/responses/SuccessResponsePDF'
         '400':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseBadRequest'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseBadRequest'
         '500':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseInternalServerError'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseInternalServerError'
+
+  /templates-engine-private/v1/templates/analog-feedback-availability-statement:
+    put:
+      summary: AnalogFeedbackAvailabilityStatement
+      description: Genera un documento PDF basato sul template AnalogFeedbackAvailabilityStatement.
+      operationId: analogFeedbackAvailabilityStatement
+      tags:
+        - Template
+      parameters:
+        - in: header
+          name: x-language
+          description: Lingua del documento
+          required: true
+          schema:
+            $ref: 'schemas-params.yaml#/components/schemas/LanguageEnum'
+      requestBody:
+        description: Parametri necessari per generare il documento
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas-params.yaml#/components/schemas/AnalogFeedbackAvailabilityStatement'
+
+      responses:
+        '200':
+          $ref: 'schemas-responses.yaml#/components/responses/SuccessResponsePDF'
+        '400':
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseBadRequest'
+        '500':
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseInternalServerError'
 
   ############################################################################################
   ###                                    HTML Response                                     ###
@@ -284,9 +344,9 @@ paths:
 
   /templates-engine-private/v1/templates/notification-aar-for-email:
     put:
-      summary: NotificationAARForEMAIL
-      description: Genera un documento HTML basato sul template NotificationAARForEMAIL.
-      operationId: notificationAARForEMAIL
+      summary: NotificationAarForEmailAnalog
+      description: Genera un documento HTML basato sul template NotificationAarForEmailAnalog.
+      operationId: notificationAarForEmailAnalog
       tags:
         - Template
       parameters:
@@ -302,21 +362,51 @@ paths:
         content:
           application/json:
             schema:
-              $ref: 'schemas-params.yaml#/components/schemas/NotificationAARForEMAIL'
+              $ref: 'schemas-params.yaml#/components/schemas/NotificationAarForEmailAnalog'
 
       responses:
         '200':
-          $ref: 'shcemas-responses.yaml#/components/responses/SuccessResponseHTML'
+          $ref: 'schemas-responses.yaml#/components/responses/SuccessResponseHTML'
         '400':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseBadRequest'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseBadRequest'
         '500':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseInternalServerError'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseInternalServerError'
+
+  /templates-engine-private/v1/templates/notification-aar-for-email-digital:
+    put:
+      summary: NotificationAarForEmailDigital
+      description: Genera un documento HTML basato sul template NotificationAarForEmailDigital.
+      operationId: notificationAarForEmailDigital
+      tags:
+        - Template
+      parameters:
+        - in: header
+          name: x-language
+          description: Lingua del documento
+          required: true
+          schema:
+            $ref: 'schemas-params.yaml#/components/schemas/LanguageEnum'
+      requestBody:
+        description: Parametri necessari per generare il documento
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas-params.yaml#/components/schemas/NotificationAarForEmailDigital'
+
+      responses:
+        '200':
+          $ref: 'schemas-responses.yaml#/components/responses/SuccessResponseHTML'
+        '400':
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseBadRequest'
+        '500':
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseInternalServerError'
 
   /templates-engine-private/v1/templates/notification-aar-for-pec:
     put:
-      summary: NotificationAARForPEC
-      description: Genera un documento HTML basato sul template NotificationAARForPEC.
-      operationId: notificationAARForPEC
+      summary: NotificationAarForPec
+      description: Genera un documento HTML basato sul template NotificationAarForPec.
+      operationId: notificationAarForPec
       tags:
         - Template
       parameters:
@@ -332,15 +422,15 @@ paths:
         content:
           application/json:
             schema:
-              $ref: 'schemas-params.yaml#/components/schemas/NotificationAARForPEC'
+              $ref: 'schemas-params.yaml#/components/schemas/NotificationAarForPec'
 
       responses:
         '200':
-          $ref: 'shcemas-responses.yaml#/components/responses/SuccessResponseHTML'
+          $ref: 'schemas-responses.yaml#/components/responses/SuccessResponseHTML'
         '400':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseBadRequest'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseBadRequest'
         '500':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseInternalServerError'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseInternalServerError'
 
   /templates-engine-private/v1/templates/mail-verification-code-body:
     put:
@@ -366,11 +456,11 @@ paths:
 
       responses:
         '200':
-          $ref: 'shcemas-responses.yaml#/components/responses/SuccessResponseHTML'
+          $ref: 'schemas-responses.yaml#/components/responses/SuccessResponseHTML'
         '400':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseBadRequest'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseBadRequest'
         '500':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseInternalServerError'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseInternalServerError'
 
   /templates-engine-private/v1/templates/pec-verification-code-body:
     put:
@@ -396,11 +486,11 @@ paths:
 
       responses:
         '200':
-          $ref: 'shcemas-responses.yaml#/components/responses/SuccessResponseHTML'
+          $ref: 'schemas-responses.yaml#/components/responses/SuccessResponseHTML'
         '400':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseBadRequest'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseBadRequest'
         '500':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseInternalServerError'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseInternalServerError'
 
   /templates-engine-private/v1/templates/pec-validation-contacts-success-body:
     put:
@@ -422,15 +512,15 @@ paths:
         content:
           application/json:
             schema:
-              $ref: 'schemas-params.yaml#/components/schemas/PecValidationContactsSuccessBody'
+              $ref: 'schemas-params.yaml#/components/schemas/PecValidationContactsBody'
 
       responses:
         '200':
-          $ref: 'shcemas-responses.yaml#/components/responses/SuccessResponseHTML'
+          $ref: 'schemas-responses.yaml#/components/responses/SuccessResponseHTML'
         '400':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseBadRequest'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseBadRequest'
         '500':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseInternalServerError'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseInternalServerError'
 
   /templates-engine-private/v1/templates/pec-validation-contacts-reject-body:
     put:
@@ -446,24 +536,27 @@ paths:
           required: true
           schema:
             $ref: 'schemas-params.yaml#/components/schemas/LanguageEnum'
+      requestBody:
+        description: Parametri necessari per generare il documento
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas-params.yaml#/components/schemas/PecValidationContactsBody'
 
       responses:
         '200':
-          $ref: 'shcemas-responses.yaml#/components/responses/SuccessResponseHTML'
+          $ref: 'schemas-responses.yaml#/components/responses/SuccessResponseHTML'
         '400':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseBadRequest'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseBadRequest'
         '500':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseInternalServerError'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseInternalServerError'
 
-  ############################################################################################
-  ###                                     TXT Response                                     ###
-  ############################################################################################
-
-  /templates-engine-private/v1/templates/notification-aar-for-sms:
+  /templates-engine-private/v1/templates/notification-cce-for-email:
     put:
-      summary: NotificationAARForSMS
-      description: Genera un documento TXT basato sul template NotificationAARForSMS.
-      operationId: notificationAARForSMS
+      summary: NotificationCceForEmail
+      description: Genera un documento HTML basato sul template NotificationCceForEmail.
+      operationId: notificationCceForEmail
       tags:
         - Template
       parameters:
@@ -479,15 +572,79 @@ paths:
         content:
           application/json:
             schema:
-              $ref: 'schemas-params.yaml#/components/schemas/NotificationAARForSMS'
+              $ref: 'schemas-params.yaml#/components/schemas/NotificationCceForEmail'
 
       responses:
         '200':
-          $ref: 'shcemas-responses.yaml#/components/responses/SuccessResponseText'
+          $ref: 'schemas-responses.yaml#/components/responses/SuccessResponseHTML'
         '400':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseBadRequest'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseBadRequest'
         '500':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseInternalServerError'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseInternalServerError'
+
+  ############################################################################################
+  ###                                     TXT Response                                     ###
+  ############################################################################################
+
+  /templates-engine-private/v1/templates/notification-aar-for-sms:
+    put:
+      summary: NotificationAarForSmsAnalog
+      description: Genera un documento TXT basato sul template NotificationAarForSmsAnalog.
+      operationId: notificationAarForSmsAnalog
+      tags:
+        - Template
+      parameters:
+        - in: header
+          name: x-language
+          description: Lingua del documento
+          required: true
+          schema:
+            $ref: 'schemas-params.yaml#/components/schemas/LanguageEnum'
+      requestBody:
+        description: Parametri necessari per generare il documento
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas-params.yaml#/components/schemas/NotificationAarForSmsAnalog'
+
+      responses:
+        '200':
+          $ref: 'schemas-responses.yaml#/components/responses/SuccessResponseText'
+        '400':
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseBadRequest'
+        '500':
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseInternalServerError'
+
+  /templates-engine-private/v1/templates/notification-aar-for-sms-digital:
+    put:
+      summary: NotificationAarForSmsDigital
+      description: Genera un documento TXT basato sul template NotificationAarForSmsDigital.
+      operationId: notificationAarForSmsDigital
+      tags:
+        - Template
+      parameters:
+        - in: header
+          name: x-language
+          description: Lingua del documento
+          required: true
+          schema:
+            $ref: 'schemas-params.yaml#/components/schemas/LanguageEnum'
+      requestBody:
+        description: Parametri necessari per generare il documento
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas-params.yaml#/components/schemas/NotificationAarForSmsDigital'
+
+      responses:
+        '200':
+          $ref: 'schemas-responses.yaml#/components/responses/SuccessResponseText'
+        '400':
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseBadRequest'
+        '500':
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseInternalServerError'
 
   /templates-engine-private/v1/templates/sms-verification-code-body:
     put:
@@ -506,17 +663,17 @@ paths:
 
       responses:
         '200':
-          $ref: 'shcemas-responses.yaml#/components/responses/SuccessResponseText'
+          $ref: 'schemas-responses.yaml#/components/responses/SuccessResponseText'
         '400':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseBadRequest'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseBadRequest'
         '500':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseInternalServerError'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseInternalServerError'
 
   /templates-engine-private/v1/templates/notification-aar-for-subject:
     put:
-      summary: NotificationAARForSubject
-      description: Genera un documento TXT basato sul template NotificationAARForSubject.
-      operationId: notificationAARForSubject
+      summary: NotificationAarForSubject
+      description: Genera un documento TXT basato sul template NotificationAarForSubject.
+      operationId: notificationAarForSubject
       tags:
         - Template
       parameters:
@@ -532,15 +689,15 @@ paths:
         content:
           application/json:
             schema:
-              $ref: 'schemas-params.yaml#/components/schemas/NotificationAARForSubject'
+              $ref: 'schemas-params.yaml#/components/schemas/NotificationAarForSubject'
 
       responses:
         '200':
-          $ref: 'shcemas-responses.yaml#/components/responses/SuccessResponseText'
+          $ref: 'schemas-responses.yaml#/components/responses/SuccessResponseText'
         '400':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseBadRequest'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseBadRequest'
         '500':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseInternalServerError'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseInternalServerError'
 
   ############################################################################################
   ###                                     TXT no input Body                                ###
@@ -563,11 +720,11 @@ paths:
 
       responses:
         '200':
-          $ref: 'shcemas-responses.yaml#/components/responses/SuccessResponseText'
+          $ref: 'schemas-responses.yaml#/components/responses/SuccessResponseText'
         '400':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseBadRequest'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseBadRequest'
         '500':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseInternalServerError'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseInternalServerError'
 
   /templates-engine-private/v1/templates/pec-verification-code-subject:
     put:
@@ -586,11 +743,11 @@ paths:
 
       responses:
         '200':
-          $ref: 'shcemas-responses.yaml#/components/responses/SuccessResponseText'
+          $ref: 'schemas-responses.yaml#/components/responses/SuccessResponseText'
         '400':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseBadRequest'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseBadRequest'
         '500':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseInternalServerError'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseInternalServerError'
 
   /templates-engine-private/v1/templates/pec-validation-contacts-success-subject:
     put:
@@ -609,11 +766,11 @@ paths:
 
       responses:
         '200':
-          $ref: 'shcemas-responses.yaml#/components/responses/SuccessResponseText'
+          $ref: 'schemas-responses.yaml#/components/responses/SuccessResponseText'
         '400':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseBadRequest'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseBadRequest'
         '500':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseInternalServerError'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseInternalServerError'
 
   /templates-engine-private/v1/templates/pec-validation-contacts-reject-subject:
     put:
@@ -632,8 +789,321 @@ paths:
 
       responses:
         '200':
-          $ref: 'shcemas-responses.yaml#/components/responses/SuccessResponseText'
+          $ref: 'schemas-responses.yaml#/components/responses/SuccessResponseText'
         '400':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseBadRequest'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseBadRequest'
         '500':
-          $ref: 'shcemas-responses.yaml#/components/responses/FailResponseInternalServerError'
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseInternalServerError'
+
+### API TO GENERATE INFORMAL COMMUNICATION TEMPLATE ####
+  /templates-engine-private/v1/templates/informal/analog-communication:
+    put:
+      summary: InformalAnalogCommunication
+      description: Genera un documento PDF per il canale analogico delle comunicazioni bonarie.
+      operationId: informalAnalogCommunication
+      tags:
+        - Template
+      parameters:
+        - in: header
+          name: x-language
+          description: Lingua del documento
+          required: true
+          schema:
+            $ref: 'schemas-params.yaml#/components/schemas/LanguageEnum'
+      requestBody:
+        description: Parametri necessari per generare il documento
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas-params.yaml#/components/schemas/InformalCommunication'
+      responses:
+        '200':
+          $ref: 'schemas-responses.yaml#/components/responses/SuccessResponsePDF'
+        '400':
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseBadRequest'
+        '500':
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseInternalServerError'
+
+  /templates-engine-private/v1/templates/informal/email-communication-body:
+    put:
+      summary: InformalEmailCommunicationBody
+      description: Genera un documento HTML per il canale Email delle comunicazioni bonarie.
+      operationId: informalEmailCommunicationBody
+      tags:
+        - Template
+      parameters:
+        - in: header
+          name: x-language
+          description: Lingua del documento
+          required: true
+          schema:
+            $ref: 'schemas-params.yaml#/components/schemas/LanguageEnum'
+      requestBody:
+        description: Parametri necessari per generare il documento
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas-params.yaml#/components/schemas/InformalCommunication'
+      responses:
+        '200':
+          $ref: 'schemas-responses.yaml#/components/responses/SuccessResponseHTML'
+        '400':
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseBadRequest'
+        '500':
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseInternalServerError'
+
+  /templates-engine-private/v1/templates/informal/email-communication-subject:
+    put:
+      summary: InformalEmailCommunicationSubject
+      description: Genera l'oggetto per il canale Email delle comunicazioni bonarie.
+      operationId: informalEmailCommunicationSubject
+      tags:
+        - Template
+      parameters:
+        - in: header
+          name: x-language
+          description: Lingua del documento
+          required: true
+          schema:
+            $ref: 'schemas-params.yaml#/components/schemas/LanguageEnum'
+      requestBody:
+        description: Parametri necessari per generare il documento
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas-params.yaml#/components/schemas/InformalEmailCommunicationSubject'
+      responses:
+        '200':
+          $ref: 'schemas-responses.yaml#/components/responses/SuccessResponseText'
+        '400':
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseBadRequest'
+        '500':
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseInternalServerError'
+
+  /templates-engine-private/v1/templates/informal/pec-communication-body:
+    put:
+      summary: InformalPecCommunicationBody
+      description: Genera un documento HTML per il canale PEC delle comunicazioni bonarie.
+      operationId: informalPecCommunicationBody
+      tags:
+        - Template
+      parameters:
+        - in: header
+          name: x-language
+          description: Lingua del documento
+          required: true
+          schema:
+            $ref: 'schemas-params.yaml#/components/schemas/LanguageEnum'
+      requestBody:
+        description: Parametri necessari per generare il documento
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas-params.yaml#/components/schemas/InformalCommunication'
+      responses:
+        '200':
+          $ref: 'schemas-responses.yaml#/components/responses/SuccessResponseHTML'
+        '400':
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseBadRequest'
+        '500':
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseInternalServerError'
+
+  /templates-engine-private/v1/templates/informal/pec-communication-subject:
+    put:
+      summary: InformalPecCommunicationSubject
+      description: Genera l'oggetto per il canale PEC delle comunicazioni bonarie.
+      operationId: informalPecCommunicationSubject
+      tags:
+        - Template
+      parameters:
+        - in: header
+          name: x-language
+          description: Lingua del documento
+          required: true
+          schema:
+            $ref: 'schemas-params.yaml#/components/schemas/LanguageEnum'
+      requestBody:
+        description: Parametri necessari per generare il documento
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas-params.yaml#/components/schemas/InformalEmailCommunicationSubject'
+      responses:
+        '200':
+          $ref: 'schemas-responses.yaml#/components/responses/SuccessResponseText'
+        '400':
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseBadRequest'
+        '500':
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseInternalServerError'
+
+  /templates-engine-private/v1/templates/informal/io-communication:
+    put:
+      summary: InformalIoCommunication
+      description: Genera un documento Markdown per il canale IO delle comunicazioni bonarie.
+      operationId: informalIoCommunication
+      tags:
+        - Template
+      parameters:
+        - in: header
+          name: x-language
+          description: Lingua del documento
+          required: true
+          schema:
+            $ref: 'schemas-params.yaml#/components/schemas/LanguageEnum'
+      requestBody:
+        description: Parametri necessari per generare il documento
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas-params.yaml#/components/schemas/InformalCommunication'
+      responses:
+        '200':
+          $ref: 'schemas-responses.yaml#/components/responses/SuccessResponseText'
+        '400':
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseBadRequest'
+        '500':
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseInternalServerError'
+
+  /templates-engine-private/v1/templates/informal/sms-communication:
+    put:
+      summary: InformalSmsCommunication
+      description: Genera un messaggio di testo per il canale SMS delle comunicazioni bonarie.
+      operationId: informalSmsCommunication
+      tags:
+        - Template
+      parameters:
+        - in: header
+          name: x-language
+          description: Lingua del documento
+          required: true
+          schema:
+            $ref: 'schemas-params.yaml#/components/schemas/LanguageEnum'
+      requestBody:
+        description: Parametri necessari per generare il documento
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas-params.yaml#/components/schemas/InformalSmsCommunication'
+      responses:
+        '200':
+          $ref: 'schemas-responses.yaml#/components/responses/SuccessResponseText'
+        '400':
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseBadRequest'
+        '500':
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseInternalServerError'
+
+  ### API TO GENERATE COURTESY COMMUNICATION TEMPLATE ####
+  /templates-engine-private/v1/templates/informal/courtesy-sms-communication:
+    put:
+      summary: CourtesySmsCommunication
+      description: Genera un messaggio di testo per il canale SMS delle comunicazioni di cortesia.
+      operationId: courtesySmsCommunication
+      tags:
+        - Template
+      parameters:
+        - in: header
+          name: x-language
+          description: Lingua del documento
+          required: true
+          schema:
+            $ref: 'schemas-params.yaml#/components/schemas/LanguageEnum'
+      requestBody:
+        description: Parametri necessari per generare il documento
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas-params.yaml#/components/schemas/InformalSmsCommunication'
+      responses:
+        '200':
+          $ref: 'schemas-responses.yaml#/components/responses/SuccessResponseText'
+        '400':
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseBadRequest'
+        '500':
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseInternalServerError'
+
+  /templates-engine-private/v1/templates/informal/courtesy-email-communication-body:
+    put:
+      summary: CourtesyEmailCommunicationBody
+      description: Genera un documento HTML per il canale Email delle comunicazioni di cortesia.
+      operationId: courtesyEmailCommunicationBody
+      tags:
+        - Template
+      parameters:
+        - in: header
+          name: x-language
+          description: Lingua del documento
+          required: true
+          schema:
+            $ref: 'schemas-params.yaml#/components/schemas/LanguageEnum'
+      requestBody:
+        description: Parametri necessari per generare il documento
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas-params.yaml#/components/schemas/InformalCommunication'
+      responses:
+        '200':
+          $ref: 'schemas-responses.yaml#/components/responses/SuccessResponseHTML'
+        '400':
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseBadRequest'
+        '500':
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseInternalServerError'
+
+  /templates-engine-private/v1/templates/informal/courtesy-email-communication-subject:
+    put:
+      summary: CourtesyEmailCommunicationSubject
+      description: Genera l'oggetto per il canale Email delle comunicazioni di cortesia.
+      operationId: courtesyEmailCommunicationSubject
+      tags:
+        - Template
+      parameters:
+        - in: header
+          name: x-language
+          description: Lingua del documento
+          required: true
+          schema:
+            $ref: 'schemas-params.yaml#/components/schemas/LanguageEnum'
+      requestBody:
+        description: Parametri necessari per generare il documento
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas-params.yaml#/components/schemas/InformalEmailCommunicationSubject'
+      responses:
+        '200':
+          $ref: 'schemas-responses.yaml#/components/responses/SuccessResponseText'
+        '400':
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseBadRequest'
+        '500':
+          $ref: 'schemas-responses.yaml#/components/responses/FailResponseInternalServerError'
+
+### API TO GENERATE BASE64 QRCODE ####
+  /templates-engine-private/v1/qrcode-generator:
+    get:
+      summary: generate base64 qrcode
+      description: generazione del qrcode in base64
+      tags:
+        - QrCodeGenerator
+      operationId: qrcodegenerator
+      parameters:
+        - name: url
+          in: query
+          required: true
+          description: url
+          schema:
+            type: string
+      responses:
+        '200':
+          $ref: 'schemas-responses.yaml#/components/responses/ResponseQrCode'
+        '500':
+          description: Internal Server Error

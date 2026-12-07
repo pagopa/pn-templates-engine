@@ -2,6 +2,7 @@ info:
   version: v1.0
 components:
   schemas:
+
     LanguageEnum:
       type: string
       enum:
@@ -9,7 +10,16 @@ components:
         - DE
         - SL
         - FR
+        - EN
       default: IT
+
+    RecipientTypeEnum:
+      type: string
+      enum:
+        - PF
+        - PG
+      description: "Tipo di destinatario: Persona Fisica o Persona Giuridica"
+
     ErrorResponse:
       type: object
       properties:
@@ -18,94 +28,7 @@ components:
           example: 400
         message:
           type: string
-          example: "Lingua non supportata. Usa uno dei seguenti valori: IT, DE, SL, FR."
-
-    PecVerificationCodeBody:
-      type: object
-      required:
-        - verificationCode
-      properties:
-        verificationCode:
-          type: string
-
-    PecValidationContactsSuccessBody:
-      type: object
-      required:
-        - verificationCode
-      properties:
-        verificationCode:
-          type: string
-
-    MailVerificationCodeBody:
-      type: object
-      required:
-        - verificationCode
-      properties:
-        verificationCode:
-          type: string
-
-    NotificationAARForSMS:
-      type: object
-      required:
-        - notification
-      properties:
-        notification:
-          $ref: '#/components/schemas/Notification'
-
-    NotificationAARForSubject:
-      type: object
-      required:
-        - notification
-      properties:
-        notification:
-          $ref: '#/components/schemas/Notification'
-
-    NotificationAARForPEC:
-      type: object
-      required:
-        - notification
-        - perfezionamentoURL
-        - quickAccessLink
-        - pnFaqSendURL
-        - piattaformaNotificheURL
-        - recipientType
-        - recipient
-      properties:
-        notification:
-          $ref: '#/components/schemas/Notification'
-        perfezionamentoURL:
-          type: string
-        quickAccessLink:
-          type: string
-        pnFaqSendURL:
-          type: string
-        piattaformaNotificheURL:
-          type: string
-        recipientType:
-          type: string
-        recipient:
-          $ref: '#/components/schemas/Recipient'
-
-    NotificationAARForEMAIL:
-      type: object
-      required:
-        - perfezionamentoURL
-        - quickAccessLink
-        - pnFaqSendURL
-        - piattaformaNotificheURL
-        - sendLogoLink
-        - notification
-      properties:
-        perfezionamentoURL:
-          type: string
-        quickAccessLink:
-          type: string
-        pnFaqSendURL:
-          type: string
-        piattaformaNotificheURL:
-          type: string
-        notification:
-          $ref: '#/components/schemas/Notification'
+          example: "Lingua non supportata. Usa uno dei seguenti valori: IT, DE, SL, FR, EN."
 
     AnalogDeliveryWorkflowFailureLegalFact:
       type: object
@@ -122,88 +45,87 @@ components:
         endWorkflowTime:
           type: string
         recipient:
-          $ref: '#/components/schemas/Recipient'
+          title: AnalogDeliveryWorkflowFailureRecipient
+          type: object
+          required:
+            - denomination
+            - taxId
+          properties:
+            denomination:
+              x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+              format: password #NO EXTERNAL
+              type: string
+            taxId:
+              x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+              format: password #NO EXTERNAL
+              type: string
+      example:
+        iun: "AAAA-AAAA-AAAA-000000-A-0"
+        endWorkflowDate: "GG/MM/AAAA"
+        endWorkflowTime: "HH:MM"
+        recipient:
+          denomination: "Nome_Cognome"
+          taxId: "AAAAAA00A00A000A"
 
-    NotificationAAR_RADDalt:
+    AnalogDeliveryWorkflowTimeoutLegalFact:
       type: object
       required:
-        - notification
-        - sendURL
-        - sendURLLAbel
-        - raddPhoneNumber
-        - perfezionamentoURL
-        - perfezionamentoURLLabel
+        - iun
+        - endWorkflowDate
+        - endWorkflowTime
+        - attempt
         - recipient
-        - piattaformaNotificheURL
-        - piattaformaNotificheURLLabel
-        - qrCodeQuickAccessLink
       properties:
-        notification:
-          $ref: '#/components/schemas/Notification'
-        sendURL:
+        iun:
           type: string
-        sendURLLAbel:
+        endWorkflowDate:
           type: string
-        raddPhoneNumber:
+        endWorkflowTime:
           type: string
-        perfezionamentoURL:
-          type: string
-        perfezionamentoURLLabel:
+        attempt:
           type: string
         recipient:
-          $ref: '#/components/schemas/Recipient'
-        piattaformaNotificheURL:
-          type: string
-        piattaformaNotificheURLLabel:
-          type: string
-        qrCodeQuickAccessLink:
-          type: string
+          title: AnalogDeliveryWorkflowTimeoutRecipient
+          type: object
+          required:
+            - denomination
+            - taxId
+          properties:
+            denomination:
+              x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+              format: password #NO EXTERNAL
+              type: string
+            taxId:
+              x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+              format: password #NO EXTERNAL
+              type: string
+            physicalAddress:
+              x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+              format: password #NO EXTERNAL
+              type: string
+      example:
+        iun: "AAAA-AAAA-AAAA-000000-A-0"
+        endWorkflowDate: "GG/MM/AAAA"
+        endWorkflowTime: "HH:MM"
+        attempt: "1"
+        recipient:
+          denomination: "Nome_Cognome"
+          taxId: "AAAAAA00A00A000A"
+          physicalAddress: "Viale_Esempio_1"
 
-    NotificationAAR:
+    MailVerificationCodeBody:
       type: object
       required:
-        - notification
-        - qrCodeQuickAccessLink
-        - recipient
-        - piattaformaNotificheURL
-        - piattaformaNotificheURLLabel
-        - perfezionamentoURL
-        - perfezionamentoURLLabel
-        - sendURL
-        - sendURLLAbel
+        - verificationCode
+        - recipientType
       properties:
-        notification:
-          $ref: '#/components/schemas/Notification'
-        qrCodeQuickAccessLink:
+        verificationCode:
           type: string
-        recipient:
-          $ref: '#/components/schemas/Recipient'
-        piattaformaNotificheURL:
+        recipientType:
           type: string
-        piattaformaNotificheURLLabel:
-          type: string
-        perfezionamentoURL:
-          type: string
-        perfezionamentoURLLabel:
-          type: string
-        sendURL:
-          type: string
-        sendURLLAbel:
-          type: string
-
-    NotificationCancelledLegalFact:
-      type: object
-      required:
-        - notificationCancelledDate
-        - notification
-        - recipient
-      properties:
-        notificationCancelledDate:
-          type: string
-        notification:
-          $ref: '#/components/schemas/Notification'
-        recipient:
-          $ref: '#/components/schemas/Recipient'
+      example:
+        verificationCode: "TEST"
+        recipientType: "PF"
 
     MalfunctionLegalFact:
       type: object
@@ -212,6 +134,7 @@ components:
         - timeReferenceStartDate
         - endDate
         - timeReferenceEndDate
+        - htmlDescription
       properties:
         startDate:
           type: string
@@ -221,7 +144,590 @@ components:
           type: string
         timeReferenceEndDate:
           type: string
+        htmlDescription:
+          type: string
+          description: Description in html format. It must be contained in parent tag <p></p>
+      example:
+        startDate: "GG/MM/AAAA"
+        timeReferenceStartDate: "HH:MM"
+        endDate: "GG/MM/AAAA"
+        timeReferenceEndDate: "HH:MM"
+        htmlDescription: "<p>Lorem ipsum</p>"
 
+    NotificationAar:
+      type: object
+      required:
+        - qrCodeQuickAccessLink
+        - notification
+        - recipient
+      properties:
+        qrCodeQuickAccessLink:
+          type: string
+        notification:
+          title: AarNotification
+          type: object
+          required:
+            - iun
+            - subject
+            - sender
+          properties:
+            iun:
+              type: string
+            subject:
+              type: string
+            sender:
+              title: AarSender
+              type: object
+              required:
+                - paDenomination
+              properties:
+                paDenomination:
+                  x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+                  format: password #NO EXTERNAL
+                  type: string
+        recipient:
+          title: AarRecipient
+          type: object
+          required:
+            - recipientType
+            - taxId
+          properties:
+            recipientType:
+              type: string
+            taxId:
+              x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+              format: password #NO EXTERNAL
+              type: string
+        senderLogoBase64:
+          type: string
+      example:
+        qrCodeQuickAccessLink: "data:image/png;base64, iVBORw0KGgoAAAANSUhEUgAAALQ..."
+        piattaformaNotificheURL: "https://login.notifichedigitali.it/"
+        piattaformaNotificheURLLabel: "login.notifichedigitali.it"
+        perfezionamentoURL: "https://notifichedigitali.it/perfezionamento"
+        perfezionamentoURLLabel: "notifichedigitali.it/perfezionamento"
+        notification:
+          iun: "AAAA-AAAA-AAAA-000000-A-0"
+          subject: "Lorem_Ipsum_Lorem Ipsum_Lorem_Ipsum Lorem_Ipsum_Lorem Lorem_Ipsum_Lorem"
+          sender:
+            paDenomination: "Ente_Mittente"
+        recipient:
+          recipientType: "PF"
+          taxId: "AAAAAA00A00A000A"
+        senderLogoBase64: "TO_BASE64_RESOLVER:https://selcpcheckoutsa.z6.web.core.windows.net/..."
+
+    NotificationAarRaddAlt:
+      type: object
+      required:
+        - qrCodeQuickAccessLink
+        - notification
+        - recipient
+      properties:
+        qrCodeQuickAccessLink:
+          type: string
+        notification:
+          title: AarRaddAltNotification
+          type: object
+          required:
+            - iun
+            - subject
+            - sender
+          properties:
+            iun:
+              type: string
+            subject:
+              x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+              format: password #NO EXTERNAL
+              type: string
+            sender:
+              title: AarRaddAltSender
+              type: object
+              required:
+                - paDenomination
+              properties:
+                paDenomination:
+                  x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+                  format: password #NO EXTERNAL
+                  type: string
+        recipient:
+          title: AarRaddAltRecipient
+          type: object
+          required:
+            - recipientType
+            - taxId
+            - denomination
+          properties:
+            recipientType:
+              type: string
+            taxId:
+              x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+              format: password #NO EXTERNAL
+              type: string
+            denomination:
+              x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+              format: password #NO EXTERNAL
+              type: string
+        senderLogoBase64:
+          type: string
+      example:
+        qrCodeQuickAccessLink: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAA..."
+        sendURL: "https://www.notifichedigitali.it"
+        sendURLLAbel: "notifichedigitali.it"
+        raddPhoneNumber: "06.9318.9500"
+        piattaformaNotificheURL: "https://login.notifichedigitali.it/"
+        piattaformaNotificheURLLabel: "login.notifichedigitali.it"
+        perfezionamentoURL: "https://notifichedigitali.it/perfezionamento"
+        perfezionamentoURLLabel: "notifichedigitali.it/perfezionamento"
+        notification:
+          iun: "AAAA-AAAA-AAAA-000000-A-0"
+          subject: "Lorem_Ipsum_Lorem Ipsum_Lorem_Ipsum Lorem_Ipsum_Lorem Ipsum_Lorem_Ipsum"
+          sender:
+            paDenomination: "Ente_Mittente"
+        recipient:
+          recipientType: "PF"
+          denomination: "Nome_Cognome"
+          taxId: "AAAAAA00A00A000A"
+        senderLogoBase64: "TO_BASE64_RESOLVER:https://selfcare.pagopa.it/logo.png"
+
+    NotificationAarForSubject:
+      type: object
+      required:
+        - notification
+      properties:
+        notification:
+          title: AarForSubjectNotification
+          type: object
+          required:
+            - sender
+            - iun
+          properties:
+            iun:
+              type: string
+              description: Identificativo unico della notifica
+            sender:
+              title: AarForSubjectSender
+              type: object
+              required:
+                - paDenomination
+              properties:
+                paDenomination:
+                  x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+                  format: password #NO EXTERNAL
+                  type: string
+      example:
+        notification:
+          iun: "AAAA-AAAA-AAAA-000000-A-0"
+          sender:
+            paDenomination: "TEST_paDenomination"
+            
+    NotificationAarForEmailAnalog:
+      type: object
+      required:
+        - quickAccessLink
+        - notification
+        - recipient
+      properties:
+        quickAccessLink:
+          type: string
+        recipient:
+          title: AarForEmailRecipientAnalog
+          type: object
+          required:
+            - recipientType
+          properties:
+            recipientType:
+              type: string
+        notification:
+          title: AarForEmailNotificationAnalog
+          type: object
+          required:
+            - iun
+            - sender
+          properties:
+            iun:
+              type: string
+            sender:
+              title: AarForEmailSenderAnalog
+              type: object
+              required:
+                - paDenomination
+              properties:
+                paDenomination:
+                  x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+                  format: password #NO EXTERNAL
+                  type: string
+      example:
+        perfezionamentoURL: "https://www.notifichedigitali.it/perfezionamento/"
+        quickAccessLink: "TEST_quickAccessLink"
+        pnFaqSendURL: "https://www.notifichedigitali.it/it/faq/"
+        piattaformaNotificheURL: "https://cittadini.notifichedigitali.it/auth/login"
+        notification:
+          iun: "111"
+          sender:
+            paDenomination: "Comune di Palermo"
+        recipient:
+          recipientType: "PF"
+
+    NotificationAarForEmailDigital:
+      type: object
+      required:
+        - quickAccessLink
+        - notification
+        - recipient
+      properties:
+        quickAccessLink:
+          type: string
+        recipient:
+          title: AarForEmailRecipientDigital
+          type: object
+          required:
+            - recipientType
+          properties:
+            recipientType:
+              type: string
+        notification:
+          title: AarForEmailNotificationDigital
+          type: object
+          required:
+            - iun
+            - sender
+          properties:
+            iun:
+              type: string
+            sender:
+              title: AarForEmailSenderDigital
+              type: object
+              required:
+                - paDenomination
+              properties:
+                paDenomination:
+                  x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+                  format: password #NO EXTERNAL
+                  type: string
+      example:
+        perfezionamentoURL: "https://www.notifichedigitali.it/perfezionamento/"
+        quickAccessLink: "TEST_quickAccessLink"
+        pnFaqSendURL: "https://www.notifichedigitali.it/it/faq/"
+        piattaformaNotificheURL: "https://cittadini.notifichedigitali.it/auth/login"
+        notification:
+          iun: "111"
+          sender:
+            paDenomination: "Comune di Palermo"
+        recipient:
+          recipientType: "PF"
+          
+    NotificationCceForEmail:
+      type: object
+      required:
+        - denomination
+        - iun
+        - ticketDate
+        - vrDate
+      properties:
+        denomination:
+          x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+          format: password #NO EXTERNAL
+          type: string
+        iun:
+          type: string
+        ticketDate:
+          type: string
+        vrDate:
+          type: string
+      example:
+        denomination: "Mario Rossi"
+        ticketDate: "01/01/0001"
+        iun: "AAA-AAAA-AAAA-AAAA"
+        vrDate: "01/01/0001"
+
+    NotificationAarForPec:
+      type: object
+      required:
+        - quickAccessLink
+        - recipientType
+        - notification
+        - recipient
+      properties:
+        quickAccessLink:
+          type: string
+        recipientType:
+          type: string
+        notification:
+          title: AarForPecNotification
+          type: object
+          required:
+            - iun
+            - subject
+            - sender
+          properties:
+            iun:
+              type: string
+            subject:
+              x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+              format: password #NO EXTERNAL
+              type: string
+            sender:
+              title: AarForPecSender
+              type: object
+              required:
+                - paDenomination
+              properties:
+                paDenomination:
+                  x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+                  format: password #NO EXTERNAL
+                  type: string
+        recipient:
+          title: AarForPecRecipient
+          type: object
+          required:
+            - taxId
+          properties:
+            taxId:
+              x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+              format: password #NO EXTERNAL
+              type: string
+      example:
+        perfezionamentoURL: "https://www.notifichedigitali.it/it/perfezionamento/"
+        quickAccessLink: "TEST"
+        pnFaqSendURL: "https://www.notifichedigitali.it/it/faq/"
+        piattaformaNotificheURL: "https://cittadini.notifichedigitali.it/auth/login"
+        recipientType: "PF"
+        notification:
+          iun: "TEST"
+          subject: "Notifica digitale"
+          sender:
+            paDenomination: "Comune di Palermo"
+        recipient:
+          taxId: "LVLDAA85T50G702B"
+
+    NotificationAarForSmsAnalog:
+      type: object
+      required:
+        - notification
+        - recipient
+      properties:
+        recipient:
+          title: AarForSmsRecipientAnalog
+          type: object
+          required:
+            - recipientType
+          properties:
+            recipientType:
+              type: string
+        notification:
+          title: AarForSmsNotificationAnalog
+          type: object
+          required:
+            - iun
+            - sender
+          properties:
+            iun:
+              type: string
+            sender:
+              title: AarForSmsSenderAnalog
+              type: object
+              required:
+                - paDenomination
+              properties:
+                paDenomination:
+                  x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+                  format: password #NO EXTERNAL
+                  type: string
+      example:
+        notification:
+          iun: "TEST"
+          sender:
+            paDenomination: "Comune di Palermo"
+        recipient:
+          recipientType: "PF"
+
+    NotificationAarForSmsDigital:
+      type: object
+      required:
+        - notification
+        - recipient
+      properties:
+        recipient:
+          title: AarForSmsRecipientDigital
+          type: object
+          required:
+            - recipientType
+          properties:
+            recipientType:
+              type: string
+        notification:
+          title: AarForSmsNotificationDigital
+          type: object
+          required:
+            - iun
+            - sender
+          properties:
+            iun:
+              type: string
+            sender:
+              title: AarForSmsSenderDigital
+              type: object
+              required:
+                - paDenomination
+              properties:
+                paDenomination:
+                  x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+                  format: password #NO EXTERNAL
+                  type: string
+      example:
+        notification:
+          iun: "TEST"
+          sender:
+            paDenomination: "Comune di Palermo"
+        recipient:
+          recipientType: "PF"
+
+    NotificationCancelledLegalFact:
+      type: object
+      required:
+        - notificationCancelledDate
+        - notification
+      properties:
+        notificationCancelledDate:
+          type: string
+        notification:
+          title: NotificationCancelledNotification
+          type: object
+          required:
+            - iun
+            - sender
+            - recipients
+          properties:
+            iun:
+              type: string
+            sender:
+              title: NotificationCancelledSender
+              type: object
+              required:
+                - paDenomination
+              properties:
+                paDenomination:
+                  x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+                  format: password #NO EXTERNAL
+                  type: string
+            recipients:
+              type: array
+              minItems: 1
+              items:
+                title: NotificationCancelledRecipient
+                type: object
+                required:
+                  - denomination
+                  - taxId
+                properties:
+                  denomination:
+                    x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+                    format: password #NO EXTERNAL
+                    type: string
+                  taxId:
+                    x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+                    format: password #NO EXTERNAL
+                    type: string
+      example:
+        notificationCancelledDate: "GG/MM/AAAA HH:MM"
+        notification:
+          iun: "AAAA-AAAA-AAAA-000000-A-0"
+          sender:
+            paDenomination: "Ente_Mittente"
+          recipients:
+            - denomination: "Nome_Cognome"
+              taxId: "AAAAAA00A00A000A"
+              
+    NotificationReceivedLegalFact:
+      type: object
+      required:
+        - sendDate
+        - subject
+        - digests
+        - notification
+      properties:
+        sendDate:
+          type: string
+        subject:
+          x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+          format: password #NO EXTERNAL
+          type: string
+        digests:
+          type: array
+          minItems: 1
+          items:
+            type: string
+        notification:
+          title: NotificationReceivedNotification
+          type: object
+          required:
+            - iun
+            - sender
+            - recipients
+          properties:
+            iun:
+              type: string
+            sender:
+              title: NotificationReceivedSender
+              type: object
+              required:
+                - paDenomination
+                - paTaxId
+              properties:
+                paDenomination:
+                  x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+                  format: password #NO EXTERNAL
+                  type: string
+                paTaxId:
+                  x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+                  format: password #NO EXTERNAL
+                  type: string
+            recipients:
+              type: array
+              items:
+                title: NotificationReceivedRecipient
+                type: object
+                required:
+                  - denomination
+                  - taxId
+                properties:
+                  denomination:
+                    x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+                    format: password #NO EXTERNAL
+                    type: string
+                  taxId:
+                    x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+                    format: password #NO EXTERNAL
+                    type: string
+                  digitalDomicile:
+                    title: NotificationReceivedDigitalDomicile
+                    type: object
+                    properties:
+                      address:
+                        x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+                        format: password #NO EXTERNAL
+                        type: string
+                  physicalAddressAndDenomination:
+                    x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+                    format: password #NO EXTERNAL
+                    type: string
+      example:
+        sendDate: "GG/MM/AAAA HH:MM"
+        subject: "Lorem_Ipsum_Lorem Ipsum_Lorem_Ipsum"
+        digests:
+          - "910CD898B166E3E3E394584EB0AB1A7D445992D04BADBCA62FAEE9488B4A117A"
+        notification:
+          iun: "AAAA-AAAA-AAAA-000000-A-0"
+          sender:
+            paDenomination: "Ente_Mittente"
+            paTaxId: "00000000000"
+          recipients:
+            - denomination: "Nome_Cognome"
+              taxId: "AAAAAA00A00A000A"
+              physicalAddressAndDenomination: "Viale_Esempio_1"
+              digitalDomicile:
+                address: null
+          
     NotificationViewedLegalFact:
       type: object
       required:
@@ -234,26 +740,73 @@ components:
         when:
           type: string
         recipient:
-          $ref: '#/components/schemas/Recipient'
+          title: NotificationViewedRecipient
+          type: object
+          required:
+            - denomination
+            - taxId
+          properties:
+            denomination:
+              x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+              format: password #NO EXTERNAL
+              type: string
+            taxId:
+              x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+              format: password #NO EXTERNAL
+              type: string
         delegate:
-          $ref: '#/components/schemas/Delegate'
+          title: NotificationViewedDelegate
+          type: object
+          required:
+            - denomination
+            - taxId
+          properties:
+            denomination:
+              x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+              format: password #NO EXTERNAL
+              type: string
+            taxId:
+              x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+              format: password #NO EXTERNAL
+              type: string
+      example:
+        iun: "AAAA-AAAA-AAAA-000000-A-0"
+        when: "GG/MM/AAAA HH:MM"
+        recipient:
+          denomination: "Nome_Cognome"
+          taxId: "AAAAAA00A00A000A"
+        delegate:
+          denomination: "Nome_Cognome"
+          taxId: "AAAAAA00A00A000A"
 
-    Delegate:
+    PecValidationContactsBody:
       type: object
       required:
-        - denomination
-        - taxId
+        - recipientType
       properties:
-        denomination:
+        recipientType:
           type: string
-        taxId:
+      example:
+        recipientType: "PF"
+
+    PecVerificationCodeBody:
+      type: object
+      required:
+        - verificationCode
+        - recipientType
+      properties:
+        verificationCode:
           type: string
+        recipientType:
+          type: string
+      example:
+        verificationCode: "TEST"
+        recipientType: "PF"
 
     PecDeliveryWorkflowLegalFact:
       type: object
       required:
         - iun
-        - endWorkflowDate
         - endWorkflowStatus
         - deliveries
       properties:
@@ -265,109 +818,219 @@ components:
           type: string
         deliveries:
           type: array
+          minItems: 1
           items:
-            $ref: '#/components/schemas/Delivery'
+            title: PecDeliveryWorkflowDelivery
+            type: object
+            required:
+              - denomination
+              - taxId
+              - responseDate
+              - ok
+            properties:
+              denomination:
+                x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+                format: password #NO EXTERNAL
+                type: string
+              taxId:
+                x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+                format: password #NO EXTERNAL
+                type: string
+              address:
+                x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+                format: password #NO EXTERNAL
+                type: string
+              type:
+                type: string
+              addressSource:
+                x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+                format: password #NO EXTERNAL
+                type: string
+              responseDate:
+                type: string
+              ok:
+                type: boolean
+      example:
+        iun: "AAAA-AAAA-AAAA-000000-A-0"
+        endWorkflowDate: "GG/MM/AAAA HH:MM"
+        endWorkflowStatus: "FAILED"
+        deliveries:
+          - denomination: "Nome_Cognome"
+            taxId: "AAAAAA00A00A000A"
+            type: "TEST_NO_SERCQ"
+            responseDate: "GG/MM/AAAA HH:MM"
+            ok: true
+            address: "Viale_Esempio_1"
+            addressSource: "PLATFORM"
 
-    Delivery:
+    AnalogFeedbackAvailabilityStatement:
       type: object
       required:
-        - denomination
-        - taxId
-        - type
-        - responseDate
-        - ok
+        - declarationDate
+        - iun
+        - senderDenomination
+        - registeredLetterCode
+        - senderTaxId
       properties:
-        denomination:
+        senderDenomination:
+          x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+          format: password #NO EXTERNAL
           type: string
-        taxId:
+        iun:
           type: string
-        address:
+        declarationDate:
           type: string
-        type:
+        registeredLetterCode:
           type: string
-        addressSource:
+        senderTaxId:
+          x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+          format: password #NO EXTERNAL
           type: string
-        responseDate:
-          type: string
-        ok:
-          type: boolean
+      example:
+        declarationDate: "GG/MM/AAAA"
+        iun: "AAAA-AAAA-AAAA-000000-A-0"
+        senderDenomination: "Ente_Mittente"
+        registeredLetterCode: "12345678901-2"
+        senderTaxId: "00000000000"
 
-    NotificationReceiverLegalFact:
+    InformalCommunicationBody:
       type: object
       required:
-        - sendDate
-        - notification
-        - subject
-        - digests
+        - primaryContent
       properties:
-        sendDate:
+        primaryContent:
+          description: Body in lingua principale.
           type: string
-        notification:
-          $ref: '#/components/schemas/Notification'
-        subject:
+          x-field-extra-annotation: "@lombok.ToString.Exclude"
+          format: password
+        secondaryContent:
+          description: Body in lingua alternativa.
           type: string
-        physicalAddressAndDenomination:
-          type: string
-        digests:
-          type: array
-          items:
-            type: string
+          x-field-extra-annotation: "@lombok.ToString.Exclude"
+          format: password
 
-    Notification:
+    InformalCommunication:
       type: object
       required:
         - iun
         - subject
+        - body
         - sender
-        - recipients
+        - recipient
+        - hasAttachment
+        - hasPayment
       properties:
         iun:
           type: string
         subject:
           type: string
+          x-field-extra-annotation: "@lombok.ToString.Exclude"
+          format: password
+        body:
+          $ref: '#/components/schemas/InformalCommunicationBody'
         sender:
-          $ref: '#/components/schemas/NotificationSender'
-        recipients:
-          type: array
-          items:
-            $ref: '#/components/schemas/Recipient'
+          title: InformalCommunicationSender
+          type: object
+          required:
+            - denomination
+            - id
+            - service
+          properties:
+            denomination:
+              type: string
+              x-field-extra-annotation: "@lombok.ToString.Exclude"
+              format: password
+            id:
+              type: string
+            service:
+              type: string
+              x-field-extra-annotation: "@lombok.ToString.Exclude"
+              format: password
+        recipient:
+          title: SharedInformalCommunicationRecipient
+          type: object
+          required:
+            - denomination
+            - taxId
+            - recipientType
+          properties:
+            denomination:
+              type: string
+              x-field-extra-annotation: "@lombok.ToString.Exclude"
+              format: password
+            taxId:
+              type: string
+              description: "Codice Fiscale"
+              x-field-extra-annotation: "@lombok.ToString.Exclude"
+              format: password
+            recipientType:
+              $ref: '#/components/schemas/RecipientTypeEnum'
+        hasAttachment:
+          type: boolean
+          description: "Indica se la comunicazione contiene uno o più allegati"
+        hasPayment:
+          type: boolean
+          description: "Indica se alla comunicazione è associato un avviso di pagamento"
+        paymentHasAttachment:
+          type: boolean
+          default: true
+          description: "Indica se il pagamento associato alla comunicazione include un allegato"
+        checkoutUrl:
+          type: string
+          description: "Url checkout pagamento per PEC ed Email"
+      example:
+        iun: "AAAA-AAAA-AAAA-000000-A-0"
+        subject: "Oggetto"
+        body:
+          primaryContent: "Corpo della comunicazione"
+        sender:
+          denomination: "Ente_Mittente"
+          id: "Ente_Mittente_Id"
+          service: "Service"
+        recipient:
+          denomination: "Nome Cognome"
+          taxId: "AAAAAA00A00A000A"
+          recipientType: "PF"
+        hasAttachment: false
+        hasPayment: true
+        checkoutUrl: "https://test.url"
 
-    NotificationSender:
+    InformalSmsCommunication:
       type: object
       required:
-        - paId
-        - paDenomination
-        - paTaxId
-      properties:
-        paId:
-          type: string
-        paDenomination:
-          type: string
-        paTaxId:
-          type: string
-
-    Recipient:
-      type: object
-      required:
+        - senderPaDenomination
         - recipientType
-        - denomination
-        - taxId
-        - physicalAddress
-        - digitalDomicile
       properties:
+        senderPaDenomination:
+          type: string
+          x-field-extra-annotation: "@lombok.ToString.Exclude"
+          format: password
         recipientType:
-          type: string
-        denomination:
-          type: string
-        taxId:
-          type: string
-        physicalAddress:
-          type: string
-        digitalDomicile:
-          $ref: '#/components/schemas/DigitalDomicile'
+          $ref: '#/components/schemas/RecipientTypeEnum'
+      example:
+        senderPaDenomination: "Ente_Mittente"
+        recipientType: "PF"
 
-    DigitalDomicile:
+    InformalEmailCommunicationSubject:
       type: object
+      required:
+        - senderDenomination
+        - recipientDenomination
+        - subject
       properties:
-        address:
+        senderDenomination:
           type: string
+          x-field-extra-annotation: "@lombok.ToString.Exclude"
+          format: password
+        recipientDenomination:
+          type: string
+          x-field-extra-annotation: "@lombok.ToString.Exclude"
+          format: password
+        subject:
+          type: string
+          x-field-extra-annotation: "@lombok.ToString.Exclude"
+          format: password
+      example:
+        senderDenomination: "Ente_Mittente"
+        recipientDenomination: "Nome Cognome"
+        subject: "Subject"
