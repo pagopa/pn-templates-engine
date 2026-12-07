@@ -6,6 +6,7 @@ import lombok.Getter;
 public enum TemplatesEnum {
 
     ANALOG_DELIVERY_WORKFLOW_FAILURE_LEGAL_FACT("analogDeliveryWorkflowFailureLegalFact"),
+    ANALOG_DELIVERY_WORKFLOW_TIMEOUT_LEGAL_FACT("analogDeliveryWorkflowTimeoutLegalFact"),
     MALFUNCTION_LEGAL_FACT("malfunctionLegalFact"),
     NOTIFICATION_RECEIVED_LEGAL_FACT("notificationReceivedLegalFact"),
     NOTIFICATION_VIEWED_LEGAL_FACT("notificationViewedLegalFact"),
@@ -13,9 +14,11 @@ public enum TemplatesEnum {
     NOTIFICATION_AAR("notificationAar"),
     NOTIFICATION_AAR_RADDALT("notificationAarRaddAlt"),
     NOTIFICATION_AAR_FOR_SUBJECT("notificationAarForSubject"),
-    NOTIFICATION_AAR_FOR_EMAIL("notificationAarForEmail"),
+    NOTIFICATION_AAR_FOR_EMAIL_ANALOG("notificationAarForEmailAnalog"),
+    NOTIFICATION_AAR_FOR_EMAIL_DIGITAL("notificationAarForEmailDigital"),
     NOTIFICATION_AAR_FOR_PEC("notificationAarForPec"),
-    NOTIFICATION_AAR_FOR_SMS("notificationAarForSms"),
+    NOTIFICATION_AAR_FOR_SMS_ANALOG("notificationAarForSmsAnalog"),
+    NOTIFICATION_AAR_FOR_SMS_DIGITAL("notificationAarForSmsDigital"),
     MAIL_VERIFICATION_CODE_BODY("mailVerificationCodeBody"),
     MAIL_VERIFICATION_CODE_SUBJECT("mailVerificationCodeSubject"),
     PEC_DELIVERY_WORKFLOW_LEGAL_FACT("pecDeliveryWorkflowLegalFact"),
@@ -25,12 +28,24 @@ public enum TemplatesEnum {
     PEC_VALIDATION_CONTACTS_REJECT_BODY("pecValidationContactsRejectBody"),
     PEC_VALIDATION_CONTACTS_REJECT_SUBJECT("pecValidationContactsRejectSubject"),
     PEC_VALIDATION_CONTACTS_SUCCESS_BODY("pecValidationContactsSuccessBody"),
-    PEC_VALIDATION_CONTACTS_SUCCESS_SUBJECT("pecValidationContactsSuccessSubject");
+    PEC_VALIDATION_CONTACTS_SUCCESS_SUBJECT("pecValidationContactsSuccessSubject"),
+    NOTIFICATION_CCE_FOR_EMAIL("notificationCceForEmail"),
+    NOTIFICATION_CCE_FOR_SUBJECT("notificationCceForSubject"),
+    ANALOG_FEEDBACK_AVAILABILITY_STATEMENT("analogFeedbackAvailabilityStatement"),
+    INFORMAL_ANALOG_COMMUNICATION("informalAnalogCommunication"),
+    INFORMAL_EMAIL_COMMUNICATION_BODY("informalEmailCommunicationBody"),
+    INFORMAL_EMAIL_COMMUNICATION_SUBJECT("informalEmailCommunicationSubject"),
+    INFORMAL_IO_COMMUNICATION("informalIoCommunication"),
+    INFORMAL_PEC_COMMUNICATION_BODY("informalPecCommunicationBody"),
+    INFORMAL_PEC_COMMUNICATION_SUBJECT("informalPecCommunicationSubject"),
+    INFORMAL_SMS_COMMUNICATION("informalSmsCommunication"),
+    INFORMAL_COURTESY_SMS_COMMUNICATION("informalCourtesySmsCommunication"),
+    INFORMAL_COURTESY_EMAIL_COMMUNICATION_BODY("informalCourtesyEmailCommunicationBody"),
+    INFORMAL_COURTESY_EMAIL_COMMUNICATION_SUBJECT("informalCourtesyEmailCommunicationSubject");
 
     private final String template;
 
     TemplatesEnum(String template) {
         this.template = template;
     }
-
 }

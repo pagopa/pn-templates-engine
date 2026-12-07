@@ -28,6 +28,8 @@ components:
         Content-Disposition:
           description: Disposizione del contenuto per il download come allegato
           schema:
+            x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+            format: password #NO EXTERNAL
             type: string
             example: attachment; filename="document.pdf"
       content:
@@ -41,6 +43,8 @@ components:
         Content-Type:
           description: Tipo di contenuto del documento
           schema:
+            x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+            format: password #NO EXTERNAL
             type: string
             example: text/html
       content:
@@ -53,11 +57,27 @@ components:
         Content-Type:
           description: Tipo di contenuto del documento
           schema:
+            x-field-extra-annotation: "@lombok.ToString.Exclude" # NO EXTERNAL
+            format: password #NO EXTERNAL
             type: string
             example: text/plain
       content:
         text/plain:
           schema:
             type: string
-
-
+    ResponseQrCode:
+      description: Ok
+      headers:
+        Content-Type:
+          description: QrCode base64 value
+          schema:
+            type: string
+            example: application/json
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              base64value:
+                type: string
+                description: QrCode base64 value

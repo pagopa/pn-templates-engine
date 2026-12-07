@@ -1,15 +1,15 @@
 {
   "language": "sl",
-  "subject":"SEND - Novo obvestilo od ${notification.sender.paDenomination}",
-  "hello":"Pozdravljeni",
-  "body1":"prejeli ste obvestilo prek storitve SEND - Servizio Notifiche Digitali.",
-  "sender_label":"Po&#353;iljatelj",
-  "subject_label":"Zadeva",
-  "iun_label":"IUN (Edinstvena identifikacijska oznaka obvestila)",
-  "body2":"Obvestilo je <strong>pravno veljavna komunikacija</strong> sestavljena iz potrdila o prejemu in enega ali ve&#269; dokumentov.",
-  "body3":"Za <strong>dostop do dokumentov</strong> imate na voljo do 120 dni od datuma <a style=\"color: #0073e6; text-decoration: underline\" href=\"${perfezionamentoURL}\" title=\"data di perfezionamento\">vro&#269;itve obvestila</a> &#268;e je predvideno, je rok za pla&#269;ilo in morebitne prito&#382;be naveden v dokumentih.",
-  "read_more":"To obvestilo prejemate kot ${recipientType} z dav&#269;no &#353;tevilko ${recipient.taxId}. SEND je orodje, ki omogo&#269;a varnej&#353;e, bolj u&#269;inkovito in gospodarno po&#353;iljanje obvestil javne uprave. <a href=\"${pnFaqSendURL}\" title=\"Scopri di pi&ugrave;\">Izvedite ve&#269;</a>",
-  "button":"Dostop do dokumentov",
-  "greetings":"Lep pozdrav",
-  "footer":"L&#39;ente mittente conosce questo indirizzo PEC perch&#xE9; l&#39;hai inserito nei tuoi recapiti di SEND, perch&#xE9; fa parte di uno dei registri previsti dal Codice Amministrazione Digitale o perch&#xE9; gliel&#39;hai comunicato in passato. Per modificare i recapiti o aggiungerne altri, <a title=\"Continua su Piattaforma Notifiche\" class=\"link\" href=\"${piattaformaNotificheURL}recapiti\" style=\"color: #0073e6; text-decoration: underline\">vai ai tuoi recapiti</a>."
+  "subject": "SEND - Novo pravno veljavno obvestilo od ${notification.sender.paDenomination} - ${notification.iun}",
+  "hello": "Pozdravljeni",
+  "body1": "<#if recipientType=='PF'>Prejel/a si<#else>Tvoje podjetje je prejelo</#if> pravno veljavno obvestilo na SEND - Servizio Notifiche Digitali.",
+  "sender_label": "Po&#353;iljatelj",
+  "subject_label": "Zadeva",
+  "iun_label": "Oznaka IUN",
+  "body2": "Obvestilo SEND je <strong>uradno obvestilo</strong>, sestavljeno iz potrdila o prejemu in enega ali ve&#269; dokumentov.",
+  "body3": "<#if recipientType=='PF'>Ima&#353;<#else>Podjetje ima</#if> do 120 dni od <a style=\"color: #0073e6; text-decoration: underline\" href=\"${ENV.perfezionamentoUrl}\" title=\"datum zaklju&#269;ka\">datuma zaklju&#269;ka</a> obvestila SEND za <strong>dostop do dokumentov</strong>. Rok za pla&#269;ilo, &#269;e je predviden, in za morebitne prito&#382;be je naveden v dokumentih.",
+  "read_more": "To potrdilo o prejemu prejema&#353; kot <#if recipientType=='PF'>fizi&#269;na oseba<#else>pravna oseba</#if> z dav&#269;no &#353;tevilko ${recipient.taxId}. SEND je orodje, zaradi katerega je po&#353;iljanje uradnih obvestil s strani javne uprave varnej&#353;e, u&#269;inkovitej&#353;e in gospodarnej&#353;e. <a href=\"${ENV.faqSendUrl}\" title=\"Izvedi ve&#269;\">Izvedi ve&#269;</a>",
+  "button": "Dostop do dokumentov na SEND",
+  "greetings": "Lep pozdrav",
+  "footer": "Organ po&#353;iljatelj pozna ta naslov PEC, ker <#if recipientType=='PF'>si ga vnesel/a med svoje<#else>ga je podjetje vneslo med svoje</#if> kontaktne podatke platforme SEND, ker je del enega od registrov, predvidenih z Zakonikom o digitalni upravi, ali ker mu je bil <#if recipientType=='PF'>posredovan s tvoje strani<#else>posredovan</#if> v preteklosti. Za spremembo kontaktnih podatkov ali dodajanje drugih <a title=\"Nadaljuj na SEND\" class=\"link\" href=\"${ENV[(recipientType == 'PF')?then('sendLoginUrlPF', 'sendLoginUrlPG')]}recapiti\" style=\"color: #0073e6; text-decoration: underline\">pojdi na svoje kontaktne podatke</a>."
 }

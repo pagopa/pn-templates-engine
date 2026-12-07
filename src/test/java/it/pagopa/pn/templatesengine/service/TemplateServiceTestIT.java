@@ -32,6 +32,7 @@ class TemplateServiceTestIT {
         // Arrange
         MailVerificationCodeBody emailbody = new MailVerificationCodeBody();
         emailbody.setVerificationCode("VerificationCode");
+        emailbody.setRecipientType("PG");
 
         // Genera un elenco di 10 richieste
         List<Mono<String>> calls = IntStream.range(0, NUM_REQUESTS)
@@ -67,7 +68,8 @@ class TemplateServiceTestIT {
                 .startDate("TEST_startDate")
                 .timeReferenceStartDate("TEST_timeReferenceStartDate")
                 .endDate("TEST_endDate")
-                .timeReferenceEndDate("TEST_timeReferenceEndDate");
+                .timeReferenceEndDate("TEST_timeReferenceEndDate")
+                .htmlDescription("<p>Sample <b>TEST_description</b></p>");
 
         // Genera un elenco di 100 richieste
         List<Mono<byte[]>> calls = IntStream.range(0, NUM_REQUESTS)
