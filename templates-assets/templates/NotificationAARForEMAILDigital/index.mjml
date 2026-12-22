@@ -100,7 +100,6 @@
                   border-radius: 4px;
                   text-decoration: none;
                 "
-                title="Accedi ai documenti"
                 class="button"
                 href="${quickAccessLink}<#if quickAccessLink?contains('?')>&amp;<#else>?</#if>utm_campaign=nuovo_messaggio&amp;utm_source=email_notifica&amp;utm_medium=email"
                 ><strong><% if (noIta) { %><span><%-button%> &bull; </span><% } %><%-it_button%></strong>
