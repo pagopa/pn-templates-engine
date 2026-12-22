@@ -93,9 +93,9 @@
             >
               <%-it_body1%>
             </p>
-            <h5 style="font-size: 28px; line-heigth: 42px; margin-top: 50px">
+            <p style="font-size: 28px; font-weight: 700; line-heigth: 42px; margin-top: 50px; margin-bottom: 1.67em">
               ${verificationCode}
-            </h5>
+            </p>
           </mj-text>
           <mj-text
             css-class="text"
